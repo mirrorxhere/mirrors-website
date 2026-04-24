@@ -1,0 +1,134 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* ===== Background Video Base ===== */
+.bg-video {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: -2;
+}
+
+/* Portrait video on landscape screens (PC/Laptop) */
+@media (min-aspect-ratio: 16/9) {
+    .bg-video {
+        width: 100%;
+        height: auto;
+    }
+}
+
+/* Portrait video on mobile screens */
+@media (max-aspect-ratio: 16/9) {
+    .bg-video {
+        width: auto;
+        height: 100%;
+    }
+}
+
+/* ===== Dark overlay for readability ===== */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+
+    /* Dark overlay + star texture */
+    background:
+        rgba(0, 0, 0, 0.55)
+        url("https://www.transparenttextures.com/patterns/stardust.png");
+
+    z-index: -1;
+}
+
+/* ===== Center content ===== */
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: rgb(113, 180, 255);
+}
+
+/* ===== Main container ===== */
+.container {
+    text-align: center;
+    width: 340px;
+    position: relative;
+    z-index: 1;
+}
+
+/* ===== Avatar ===== */
+.avatar {
+    width: 120px;
+    border-radius: 20px;
+    margin-bottom: 15px;
+    box-shadow: 0 0 35px #30e3ff;
+}
+
+/* ===== Username ===== */
+h1 {
+    margin-bottom: 25px;
+    letter-spacing: 1px;
+}
+
+/* ===== Neon buttons with animation ===== */
+.links a {
+    display: block;
+    text-decoration: none;
+    color: white;
+    margin: 15px 0;
+    padding: 15px;
+    border-radius: 30px;
+
+    border: 2px solid #08ceff;
+    box-shadow: 0 0 20px #5de4ff;
+
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    text-shadow: 0 0 8px #5de4ff;
+
+    /* Smooth hover transitions */
+    transition:
+        transform 0.35s ease,
+        box-shadow 0.35s ease,
+        background 0.35s ease,
+        color 0.35s ease;
+
+    /* Start hidden for entry animation */
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeSlide 0.4s ease forwards;
+}
+
+/* Staggered button appearance */
+.links a:nth-child(1) { animation-delay: 0.2s; }
+.links a:nth-child(2) { animation-delay: 0.4s; }
+.links a:nth-child(3) { animation-delay: 0.6s; }
+.links a:nth-child(4) { animation-delay: 0.8s; }
+.links a:nth-child(5) { animation-delay: 1.0s; }
+.links a:nth-child(6) { animation-delay: 1.2s; }
+.links a:nth-child(7) { animation-delay: 1.4s; }
+.links a:nth-child(8) { animation-delay: 1.6s; } 
+.links a:nth-child(9) { animation-delay: 1.8s; }
+.links a:nth-child(10) { animation-delay: 2.0s; }
+
+/* Hover effect */
+.links a:hover {
+    background: #ffffff;
+    color: black;
+    box-shadow: 0 0 75px #ffffff;
+    transform: translateY(-6px) scale(1.03);
+}
+
+/* Keyframe for smooth entry */
+@keyframes fadeSlide {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
